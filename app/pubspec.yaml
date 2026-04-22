@@ -1,0 +1,26 @@
+name: face_veil
+description: FaceVeil — proteja suas fotos contra IA.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.3
+  image_picker: ^1.1.2
+  purchases_flutter: ^8.1.2     # RevenueCat
+  gal: ^2.3.0                   # salvar na galeria
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
