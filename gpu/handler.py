@@ -2,7 +2,7 @@ import base64
 import io
 
 import runpod
-from PIL import Image
+from PIL import Image, ImageOps
 
 from protection.pipeline import protect_image
 
@@ -15,7 +15,8 @@ def handler(event):
 
     try:
         raw = base64.b64decode(b64)
-        pil = Image.open(io.BytesIO(raw)).convert("RGB")
+        pil = Image.open(io.BytesIO(raw))
+        pil = ImageOps.exif_transpose(pil).convert("RGB")
     except Exception as e:
         return {"error": f"imagem inválida: {e}"}
 
