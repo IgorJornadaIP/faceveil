@@ -7,6 +7,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 COPY requirements.txt .
 RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Pré-download do VAE do SD 1.5 no build — evita cold-start baixando ~335MB.
+ENV HF_HOME=/app/.cache/huggingface
+RUN python3 -c "from diffusers import AutoencoderKL; AutoencoderKL.from_pretrained('runwayml/stable-diffusion-v1-5', subfolder='vae')"
+
 COPY . .
 
 # RunPod Serverless (default):
